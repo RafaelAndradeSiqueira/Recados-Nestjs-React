@@ -1,0 +1,108 @@
+@baseUrl = http://localhost:3000
+@authToken = {{authenticate.response.body.accessToken}}
+@currentRefreshToken = {{authenticate.response.body.refreshToken}}
+### Auth
+# @name authenticate
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "rafa@example.com",
+  "password": "123456"
+}
+
+### Re Auth
+
+# @name refreshTokenRequest
+POST {{baseUrl}}/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "{{currentRefreshToken}}"
+}
+
+
+### Recados
+
+# @name getAllRecados
+GET {{baseUrl}}/recados/
+    ?limit=50
+    &offset=1
+Authorization: Bearer {{authToken}}
+
+###
+# @name getRecadoById
+GET {{baseUrl}}/recados/8
+Authorization: Bearer {{authToken}}
+
+###
+# @name createRecado
+POST {{baseUrl}}/recados
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+      "texto": "Recado de teste",
+      "de": 9,
+      "para": 10
+}
+
+###
+# @name updateRecado
+PUT {{baseUrl}}/recados/3
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "texto": "Recado atualizado",
+  "lido": false,
+  "data": "2024-06-02T12:00:00Z"
+}
+
+###
+
+# @name deleteRecadoById
+DELETE {{baseUrl}}/recados/3
+Authorization: Bearer {{authToken}}
+
+
+### Pessoas
+
+# @name CreatePessoa
+POST {{baseUrl}}/pessoas
+Content-Type: application/json
+
+{
+  "nome": "rafael",
+  "email": "rafa@example.com",
+  "password": "123456"
+}
+
+###
+
+# @name GetAllPessoas
+GET {{baseUrl}}/pessoas
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name GetPessoaById
+GET {{baseUrl}}/pessoas/3
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name UpdatePessoa
+PUT {{baseUrl}}/pessoas/3
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "nome": "João Silva Atualizado3"
+}
+
+###
+
+# @name DeletePessoaById
+DELETE {{baseUrl}}/pessoas/15
+Authorization: Bearer {{authToken}}

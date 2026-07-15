@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/caveat";
+
+/*
+ * Recados — design system "bloco de recado de escritório".
+ *
+ * A referência é o bloquinho rosa de recado telefônico: campos impressos
+ * em caixa alta (Archivo), conteúdo preenchido à mão (Caveat), carimbo
+ * vermelho para o que ainda não foi lido. Duas vozes tipográficas com
+ * papel semântico: o que o sistema imprime × o que a pessoa escreve.
+ */
+
+:root {
+  /* papelaria */
+  --papel: #f3e2e2; /* a folha rosa do bloco */
+  --nota: #fdfbf7; /* o papel branco de cada recado */
+  --tinta: #232839; /* caneta esferográfica, quase-preto azulado */
+  --pauta: #8fa6c8; /* azul das linhas de caderno */
+  --caneta: #3b5c9a; /* azul BIC — links e ações secundárias */
+  --carimbo: #b3232a; /* vermelho de carimbo — não lido, destrutivo */
+
+  /* mapeamento shadcn/ui */
+  --background: var(--papel);
+  --foreground: var(--tinta);
+  --card: var(--nota);
+  --card-foreground: var(--tinta);
+  --popover: var(--nota);
+  --popover-foreground: var(--tinta);
+  --primary: var(--tinta);
+  --primary-foreground: var(--nota);
+  --secondary: #ecdada;
+  --secondary-foreground: var(--tinta);
+  --muted: #eddcdc;
+  --muted-foreground: #6f7284;
+  --accent: #f1e3e3;
+  --accent-foreground: var(--tinta);
+  --destructive: var(--carimbo);
+  --destructive-foreground: var(--nota);
+  --border: #dcc7c9;
+  --input: #cdb8ba;
+  --ring: var(--caneta);
+  --radius: 0.375rem;
+
+  --sombra-papel:
+    0 1px 2px rgb(35 40 57 / 0.05), 0 10px 24px -14px rgb(35 40 57 / 0.3);
+  --sombra-papel-alta:
+    0 2px 4px rgb(35 40 57 / 0.07), 0 18px 44px -18px rgb(35 40 57 / 0.38);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-papel: var(--papel);
+  --color-nota: var(--nota);
+  --color-tinta: var(--tinta);
+  --color-pauta: var(--pauta);
+  --color-caneta: var(--caneta);
+  --color-carimbo: var(--carimbo);
+
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat Variable", "Segoe Script", cursive;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --shadow-papel: var(--sombra-papel);
+  --shadow-papel-alta: var(--sombra-papel-alta);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* grão de papel bem discreto por cima do rosa */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--caneta) 22%, transparent);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--caneta);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* rótulo impresso do formulário: "PARA", "DE", "DATA" */
+  .rotulo {
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--tinta) 62%, transparent);
+  }
+
+  /* a fichinha de papel */
+  .slip {
+    background: var(--nota);
+    border: 1px solid color-mix(in srgb, var(--tinta) 13%, transparent);
+    border-radius: 4px;
+    box-shadow: var(--sombra-papel);
+  }
+
+  .slip-interativo {
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .slip-interativo:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-papel-alta);
+  }
+
+  /* faixa vermelha impressa no topo do bloquinho */
+  .faixa-carimbo {
+    background: var(--carimbo);
+    color: var(--nota);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.45rem 1rem 0.4rem;
+    text-indent: 0.35em; /* compensa o tracking no centro */
+  }
+
+  /* carimbo de borracha */
+  .carimbo {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--carimbo);
+    border: 2px solid currentColor;
+    border-radius: 3px;
+    padding: 0.1rem 0.45rem;
+    transform: rotate(-6deg);
+    opacity: 0.9;
+  }
+
+  /* linhas de pauta atrás da escrita à mão */
+  .pauta {
+    --pauta-passo: 2.25rem;
+    --pauta-linha: color-mix(in srgb, var(--pauta) 45%, transparent);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--pauta-passo) - 1px),
+      var(--pauta-linha) calc(var(--pauta-passo) - 1px),
+      var(--pauta-linha) var(--pauta-passo)
+    );
+    background-attachment: local;
+    line-height: var(--pauta-passo);
+  }
+
+  /* campo de formulário como linha para preencher */
+  .campo-pauta {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--tinta) 28%, transparent);
+    border-radius: 0;
+    padding: 0.4rem 0.1rem;
+    transition: border-color 0.15s ease;
+  }
+
+  .campo-pauta::placeholder {
+    color: color-mix(in srgb, var(--tinta) 34%, transparent);
+  }
+
+  .campo-pauta:focus-visible {
+    outline: none;
+    border-bottom-color: var(--caneta);
+    box-shadow: 0 1px 0 0 var(--caneta);
+  }
+
+  .campo-pauta[aria-invalid="true"] {
+    border-bottom-color: var(--carimbo);
+  }
+}
+
+/* a carimbada: só quando o movimento é bem-vindo */
+@media (prefers-reduced-motion: no-preference) {
+  .carimbo-anim {
+    animation: carimbada 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+
+  @keyframes carimbada {
+    0% {
+      transform: scale(2) rotate(-16deg);
+      opacity: 0;
+    }
+    55% {
+      transform: scale(0.92) rotate(-4deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(-6deg);
+      opacity: 0.9;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
